@@ -1,0 +1,85 @@
+# Finance Manager
+
+A simple command-line personal finance tracker built with Python and Object-Oriented Programming (OOP). It lets you record, view, and delete transactions, with all data automatically saved to and loaded from a text file.
+
+## Features
+
+- Add income/expense transactions with a category, description, and amount
+- View all recorded transactions
+- Delete a transaction by its number
+- Automatic saving — every change is written to `transactions.txt` immediately
+- Automatic loading — past transactions are restored when the program starts
+- Simple interactive menu, no need to edit code to use it
+
+## Project Structure
+
+```
+.
+├── main.py              # Entry point — runs the interactive menu
+├── transaction.py        # Transaction class (represents a single transaction)
+├── finance_manager.py    # FinanceManager class (stores and manages transactions)
+└── transactions.txt      # Auto-generated data file (created on first run)
+```
+
+## How It Works
+
+### `Transaction`
+Represents a single transaction with three attributes:
+- `category` (e.g. "Food", "Salary")
+- `description` (e.g. "Lunch", "Monthly Salary")
+- `amount` (a number)
+
+It also has a `display()` method to print its details.
+
+### `FinanceManager`
+Manages a collection of `Transaction` objects (an example of **composition** — one object containing and managing many others). It supports:
+- `add_transaction(transaction)` — adds a transaction and saves to file
+- `show_transactions()` — prints all stored transactions
+- `delete_transaction(index)` — removes a transaction by its position in the list
+- `save_to_file(filename)` — writes all transactions to a text file
+- `load_from_file(filename)` — reads transactions back from a text file
+
+Transactions are stored in `transactions.txt` in a simple comma-separated format:
+
+```
+Food,Dinner,10.15
+Salary,Monthly Salary,3000.0
+```
+
+## Getting Started
+
+### Requirements
+- Python 3.x (no external libraries needed)
+
+### Running the program
+
+```bash
+python main.py
+```
+
+You'll see a menu:
+
+```
+===== Finance Manager =====
+1. Show transactions
+2. Add transaction
+3. Delete transaction
+4. Exit
+```
+
+- **1** — Displays all saved transactions
+- **2** — Prompts for a category, description, and amount, then adds and saves it
+- **3** — Shows the list, then asks for the index (starting at 0) of the transaction to delete
+- **4** — Exits the program
+
+## Notes
+
+- If `transactions.txt` doesn't exist yet (e.g. first run), the program starts with an empty list instead of crashing.
+- Data persists between runs — closing and reopening the program will restore your previous transactions.
+
+## Possible Future Improvements
+
+- Edit an existing transaction instead of only delete + re-add
+- Show a running balance or income/expense summary
+- Search or filter transactions by category
+- Input validation (e.g. reject non-numeric amounts, empty categories)

@@ -1,0 +1,2 @@
+Food,Dinner,10.15
+Salary,Monthly Salary,3000.0
